@@ -64,7 +64,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  */
 @SuppressWarnings("javadoc")
 @PlexusTest
-public class SiteToolTest {
+class SiteToolTest {
 
     @Inject
     private DefaultSiteTool tool;
@@ -89,7 +89,7 @@ public class SiteToolTest {
      * @throws Exception
      */
     @Test
-    public void testGetSkinArtifactFromRepository() throws Exception {
+    protected void testGetSkinArtifactFromRepository() throws Exception {
         assertNotNull(tool);
 
         SiteToolMavenProjectStub project = new SiteToolMavenProjectStub("site-tool-test");
@@ -112,7 +112,7 @@ public class SiteToolTest {
      */
     @Test
     @SuppressWarnings({"deprecation"})
-    public void testGetRelativePath() throws Exception {
+    protected void testGetRelativePath() throws Exception {
         assertNotNull(tool);
 
         checkGetRelativePathDirectory(tool, "", "http://maven.apache.org", "http://maven.apache.org");
@@ -197,7 +197,7 @@ public class SiteToolTest {
      * @throws Exception
      */
     @Test
-    public void testGetSiteDescriptorFromBasedir() throws Exception {
+    protected void testGetSiteDescriptorFromBasedir() throws Exception {
         assertNotNull(tool);
 
         SiteToolMavenProjectStub project = new SiteToolMavenProjectStub("site-tool-test");
@@ -294,7 +294,7 @@ public class SiteToolTest {
      * @throws Exception
      */
     @Test
-    public void testGetSiteDescriptorFromRepository() throws Exception {
+    protected void testGetSiteDescriptorFromRepository() throws Exception {
         assertNotNull(tool);
 
         SiteToolMavenProjectStub project = new SiteToolMavenProjectStub("site-tool-test");
@@ -319,7 +319,7 @@ public class SiteToolTest {
      * @throws Exception
      */
     @Test
-    public void testGetSiteModel() throws Exception {
+    protected void testGetSiteModel() throws Exception {
         assertNotNull(tool);
 
         SiteToolMavenProjectStub project = new SiteToolMavenProjectStub("site-tool-test");
@@ -373,7 +373,7 @@ public class SiteToolTest {
      * @throws Exception
      */
     @Test
-    public void testGetDefaultSiteModel() throws Exception {
+    protected void testGetDefaultSiteModel() throws Exception {
         assertNotNull(tool);
 
         SiteToolMavenProjectStub project = new SiteToolMavenProjectStub("no-site-test");
@@ -391,7 +391,7 @@ public class SiteToolTest {
     }
 
     @Test
-    public void testGetAvailableLocales() throws Exception {
+    protected void testGetAvailableLocales() throws Exception {
         assertEquals(Collections.singletonList(SiteTool.DEFAULT_LOCALE), tool.getSiteLocales("default"));
 
         assertEquals(
@@ -403,7 +403,7 @@ public class SiteToolTest {
     }
 
     @Test
-    public void testGetInterpolatedSiteDescriptorContent() throws Exception {
+    protected void testGetInterpolatedSiteDescriptorContent() throws Exception {
         assertNotNull(tool);
 
         File pomXmlFile = getTestFile("src/test/resources/unit/interpolated-site/pom.xml");
@@ -446,7 +446,7 @@ public class SiteToolTest {
 
     // MSHARED-217 -> DOXIATOOLS-34 -> DOXIASITETOOLS-118
     @Test
-    public void testSiteModelInheritanceAndInterpolation() throws Exception {
+    protected void testSiteModelInheritanceAndInterpolation() throws Exception {
         assertNotNull(tool);
 
         SiteToolMavenProjectStub parentProject = new SiteToolMavenProjectStub("interpolation-parent-test");
@@ -506,7 +506,7 @@ public class SiteToolTest {
      * @throws Exception
      */
     @Test
-    public void testConvertOldToNewSiteModel() throws Exception {
+    protected void testConvertOldToNewSiteModel() throws Exception {
         assertNotNull(tool);
 
         SiteToolMavenProjectStub project = new SiteToolMavenProjectStub("old-to-new-site-model-conversion-test");
@@ -534,7 +534,7 @@ public class SiteToolTest {
     }
 
     @Test
-    public void testRequireParent() throws SiteToolException, Exception {
+    protected void testRequireParent() throws SiteToolException, Exception {
         assertNotNull(tool);
 
         SiteToolMavenProjectStub project = new SiteToolMavenProjectStub("require-parent-test");
