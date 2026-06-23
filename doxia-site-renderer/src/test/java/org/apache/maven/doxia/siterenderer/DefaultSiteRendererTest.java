@@ -84,7 +84,7 @@ import static org.mockito.Mockito.when;
  * @author <a href="mailto:evenisse@codehaus.org">Emmanuel Venisse</a>
  */
 @PlexusTest
-public class DefaultSiteRendererTest {
+class DefaultSiteRendererTest {
     /**
      * All output produced by this test will go here.
      */
@@ -145,7 +145,7 @@ public class DefaultSiteRendererTest {
      * @throws Exception if something goes wrong.
      */
     @Test
-    public void testRenderExceptionMessageWhenLineNumberIsNotAvailable() throws Exception {
+    protected void testRenderExceptionMessageWhenLineNumberIsNotAvailable() throws Exception {
         final File testBasedir = getTestFile("src/test/resources/site/xdoc");
         final String testDocument = "head.xml";
         final String exceptionMessage = "parse error occurred";
@@ -176,7 +176,7 @@ public class DefaultSiteRendererTest {
      * @throws Exception if something goes wrong.
      */
     @Test
-    public void testRenderExceptionMessageWhenLineNumberIsAvailable() throws Exception {
+    protected void testRenderExceptionMessageWhenLineNumberIsAvailable() throws Exception {
         final File testBasedir = getTestFile("src/test/resources/site/xdoc");
         final String testDocumentName = "head.xml";
         final String exceptionMessage = "parse error occurred";
@@ -208,7 +208,7 @@ public class DefaultSiteRendererTest {
      * @throws Exception if something goes wrong.
      */
     @Test
-    public void testRender() throws Exception {
+    protected void testRender() throws Exception {
         // Safety
         FileUtils.deleteDirectory(getTestFile(OUTPUT));
 
@@ -248,7 +248,7 @@ public class DefaultSiteRendererTest {
     }
 
     @Test
-    public void testExternalReport() throws Exception {
+    protected void testExternalReport() throws Exception {
         DocumentRenderer docRenderer = mock(DocumentRenderer.class);
         when(docRenderer.isExternalReport()).thenReturn(true);
         when(docRenderer.getOutputName()).thenReturn("external/index");
@@ -263,7 +263,7 @@ public class DefaultSiteRendererTest {
     }
 
     @Test
-    public void testVelocityToolManager() throws Exception {
+    protected void testVelocityToolManager() throws Exception {
         StringWriter writer = new StringWriter();
 
         SiteRenderingContext siteRenderingContext = new SiteRenderingContext();
@@ -293,7 +293,7 @@ public class DefaultSiteRendererTest {
     }
 
     @Test
-    public void testVelocityToolManagerForSkin() throws Exception {
+    protected void testVelocityToolManagerForSkin() throws Exception {
         StringWriter writer = new StringWriter();
 
         File skinFile = skinJar;
@@ -321,14 +321,14 @@ public class DefaultSiteRendererTest {
     }
 
     @Test
-    public void testMatchVersion() throws Exception {
+    protected void testMatchVersion() throws Exception {
         DefaultSiteRenderer r = (DefaultSiteRenderer) siteRenderer;
         assertTrue(r.matchVersion("1.7", "1.7"));
         assertFalse(r.matchVersion("1.7", "1.8"));
     }
 
     @Test
-    public void testLocateDocumentFiles() throws IOException, RendererException {
+    protected void testLocateDocumentFiles() throws IOException, RendererException {
         SiteRenderingContext context = new SiteRenderingContext();
         File sourceDirectory = getTestFile("src/test/resources/site-validate");
         context.setRootDirectory(sourceDirectory);
@@ -340,7 +340,7 @@ public class DefaultSiteRendererTest {
     }
 
     @Test
-    public void testLocateDocumentFilesWithNameClashes() throws IOException, RendererException {
+    protected void testLocateDocumentFilesWithNameClashes() throws IOException, RendererException {
         SiteRenderingContext context = new SiteRenderingContext();
         File sourceDirectory = getTestFile("src/test/resources/site-validate");
         context.setRootDirectory(sourceDirectory);
@@ -350,7 +350,7 @@ public class DefaultSiteRendererTest {
     }
 
     @Test
-    public void testLocateDocumentFilesWithNameClashesInSkippingDuplicatesDirectory()
+    protected void testLocateDocumentFilesWithNameClashesInSkippingDuplicatesDirectory()
             throws IOException, RendererException {
         SiteRenderingContext context = new SiteRenderingContext();
         File sourceDirectory = getTestFile("src/test/resources/site-validate");
